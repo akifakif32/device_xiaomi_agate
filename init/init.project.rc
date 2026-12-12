@@ -1,7 +1,5 @@
 on init
     mkdir /mnt/media_rw/usbotg 0700 media_rw media_rw
-    mkdir /storage/usbotg 0700 root root
-    write /sys/module/musb_hdrc/parameters/mu3d_force_on 1
 
 on early-fs
     #Load touch driver
@@ -39,10 +37,6 @@ on post-fs-data
 
     chmod 0660 /dev/BU64745GWZAF
     chown system camera /dev/BU64745GWZAF
-
-#SMB
-    chown system system /proc/smb/ScreenComm
-    chmod 0660 /proc/smb/ScreenComm
 
     chmod 0660 /dev/spm
     chown system system /dev/spm
