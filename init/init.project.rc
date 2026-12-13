@@ -1,10 +1,6 @@
 on init
     mkdir /mnt/media_rw/usbotg 0700 media_rw media_rw
 
-on early-fs
-    #Load touch driver
-    exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules/ fts_touch_spi
-
 on post-fs-data
     mkdir /data/vendor/wlan_logs 0777 root shell
 
