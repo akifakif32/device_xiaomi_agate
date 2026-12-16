@@ -401,6 +401,7 @@ vendor/lib64/libaiawb_sun_model.so
 vendor/lib64/libaibc_tuning.so
 vendor/lib64/libaibc_tuning_p2.so
 vendor/lib64/libaibc_tuning_p3.so
+vendor/lib64/libaidepth_tuning.so
 vendor/lib64/libainrcore.so
 vendor/lib64/libalCFR.so
 vendor/lib64/libalLDC.so;DISABLE_CHECKELF
