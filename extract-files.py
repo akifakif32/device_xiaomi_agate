@@ -41,6 +41,14 @@ blob_fixups: blob_fixups_user_type = {
     # Camera HAL blobs must use the legacy libui, the A17 GraphicBuffer breaks video mode
     ('vendor/lib64/libcam.hal3a.v3.platform.so', 'vendor/lib64/libcam.hal3a.v3.so', 'vendor/lib64/libcam.halisp.common.so', 'vendor/lib64/libcam.halisp.so', 'vendor/lib64/libcam.isptuning.so', 'vendor/lib64/libeffecthal.base.so', 'vendor/lib64/libmtkcam_3rdparty.customer.so', 'vendor/lib64/libmtkcam_grallocutils.so'): blob_fixup()
         .replace_needed('libui.so', 'libui-v34.so'),
+    # JpegNode has the HEIF output of the 4.14 encoder built in: a 79 byte header
+    # and the tile table in the last 4096 bytes. The lyriq encoder writes a 78 byte
+    # header and an 8 byte trailer behind the table.
+    'vendor/lib64/libmtkcam_hwnode.so': blob_fixup()
+        .binary_regex_replace(b'\xe2\x03\x18\xaa\xe3\x09\x80\x52', b'\xe2\x03\x18\xaa\xc3\x09\x80\x52')
+        .binary_regex_replace(b'\x02\\?\x01\x91\x03\x05\x40\xd1', b'\x02\x3b\x01\x91\x03\x05\x40\xd1')
+        .binary_regex_replace(b'\xff\x03\x11\xd1\xf3\x03\x03\xaa\xf7\x03\x02\xaa\xf4\x03\x00\xaa',
+                              b'\xff\x03\x11\xd1\x73\x20\x00\xd1\xf7\x03\x02\xaa\xf4\x03\x00\xaa'),
     'vendor/bin/hw/camerahalserver': blob_fixup()
         .binary_regex_replace(b'/system/lib64', b'/vendor/lib64'),
     # A17'de android_ver=17 oldugu icin libsdk_sr yanlis OpenCL binary secip CL_INVALID_BINARY ile cokuyor:
