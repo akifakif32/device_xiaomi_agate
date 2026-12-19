@@ -5,3 +5,12 @@
 
 soong_namespace {
 }
+
+// libfocus (object tracking in video) writes the OpenCL kernels it builds back
+// to this file. The stock ones are built for the r32p1 GPU driver, keep it in /data.
+install_symlink {
+    name: "reiddetv2_ocl_kernel.bin",
+    soc_specific: true,
+    installed_location: "etc/camera/reiddetv2_ocl_kernel.bin",
+    symlink_target: "/data/vendor/camera/reiddetv2_ocl_kernel.bin",
+}

@@ -648,7 +648,6 @@ vendor/etc/camera/libal_fpc_tuning.bin
 vendor/etc/camera/miai_hdr_config.yaml
 vendor/etc/camera/reiddetv2.bin
 vendor/etc/camera/reiddetv2_apu_cache.bin
-vendor/etc/camera/reiddetv2_ocl_kernel.bin
 vendor/etc/camera/reiddetv2_ocl_param.bin
 vendor/etc/camera/sceneDetection.xml
 vendor/etc/camera/sr_params.xml
