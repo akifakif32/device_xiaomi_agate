@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/display_settings_title">
+
+    <ListPreference
+        android:key="video_sharpness"
+        android:persistent="false"
+        android:title="@string/video_sharpness_title" />
+
+    <SwitchPreferenceCompat
+        android:key="dc_dimming"
+        android:persistent="false"
+        android:summary="@string/dc_dimming_summary"
+        android:title="@string/dc_dimming_title" />
+
+</PreferenceScreen>

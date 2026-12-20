@@ -24,6 +24,10 @@ PRODUCT_PACKAGES += \
     FrameworksResOverlayAgate \
     SystemUIOverlayAgate
 
+# Parts
+PRODUCT_PACKAGES += \
+    XiaomiParts
+
 # PQ
 PRODUCT_PACKAGES += \
     cust_color_shp8.xml
