@@ -62,6 +62,17 @@ blob_fixups: blob_fixups_user_type = {
             .binary_regex_replace(CUST_COLOR_VIDEO_ROW, cust_color_video_row(row))
         for row in (1, 2, 3, 4, 5, 16)
     },
+    # The thermal profiles limit HBM at 40 C through a device this list lacks
+    'vendor/etc/thermald-devices.conf': blob_fixup()
+        .regex_replace(r'\Z', """
+#hbm
+[
+name:thermal_hbm_disabled
+path:/sys/devices/platform/soc/1400e000.dsi/1400e000.dsi.0/thermal_hbm_disabled
+def_target:0
+select_higher:1
+]
+"""),
     'vendor/lib/hw/audio.primary.mt6893.so': blob_fixup()
         .replace_needed('libalsautils.so', 'libalsautils-v30.so')
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so')
