@@ -28,6 +28,7 @@ public class DisplaySettingsFragment extends SettingsBasePreferenceFragment
 
     private static final String KEY_VIDEO_SHARPNESS = "video_sharpness";
     private static final String KEY_DC_DIMMING = "dc_dimming";
+    private static final String KEY_HIGH_BRIGHTNESS = "high_brightness";
 
     // TDSHP row of the cust_color.xml copy bound at boot, see init.project.rc
     private static final String PROP_VIDEO_SHARPNESS = "persist.sys.xiaomiparts.video_sharpness";
@@ -38,6 +39,7 @@ public class DisplaySettingsFragment extends SettingsBasePreferenceFragment
 
     private ListPreference mVideoSharpness;
     private SwitchPreferenceCompat mDcDimming;
+    private SwitchPreferenceCompat mHighBrightness;
     private LiveDisplayManager mLiveDisplay;
 
     @Override
@@ -68,6 +70,14 @@ public class DisplaySettingsFragment extends SettingsBasePreferenceFragment
             getPreferenceScreen().removePreference(mDcDimming);
             mDcDimming = null;
         }
+
+        mHighBrightness = findPreference(KEY_HIGH_BRIGHTNESS);
+        if (HighBrightnessUtils.isSupported(getContext())) {
+            mHighBrightness.setOnPreferenceChangeListener(this);
+        } else {
+            getPreferenceScreen().removePreference(mHighBrightness);
+            mHighBrightness = null;
+        }
     }
 
     @Override
@@ -75,6 +85,9 @@ public class DisplaySettingsFragment extends SettingsBasePreferenceFragment
         super.onResume();
         if (mDcDimming != null) {
             mDcDimming.setChecked(mLiveDisplay.isAntiFlickerEnabled());
+        }
+        if (mHighBrightness != null) {
+            mHighBrightness.setChecked(HighBrightnessUtils.isEnabled(getContext()));
         }
     }
 
@@ -91,6 +104,8 @@ public class DisplaySettingsFragment extends SettingsBasePreferenceFragment
             return true;
         } else if (preference == mDcDimming) {
             return mLiveDisplay.setAntiFlickerEnabled((Boolean) newValue);
+        } else if (preference == mHighBrightness) {
+            return HighBrightnessUtils.setEnabled(getContext(), (Boolean) newValue);
         }
         return false;
     }

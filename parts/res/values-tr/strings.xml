@@ -7,7 +7,7 @@
 
     <!-- Display features -->
     <string name="display_settings_title">Ekran özellikleri</string>
-    <string name="display_settings_summary">Video keskinliği, DC dimming</string>
+    <string name="display_settings_summary">Video keskinliği, DC dimming, yüksek parlaklık</string>
 
     <!-- Video sharpness -->
     <string name="video_sharpness_title">Video keskinliği</string>
@@ -23,6 +23,11 @@
     <!-- DC dimming -->
     <string name="dc_dimming_title">DC dimming</string>
     <string name="dc_dimming_summary">Düşük parlaklıkta titremeyi azaltır</string>
+
+    <!-- High brightness -->
+    <string name="high_brightness_title">Yüksek parlaklığa zorla</string>
+    <string name="high_brightness_summary">Güneşte okunabilmesi için normal sınırı aşar. Pili daha hızlı tüketir, telefon ısınınca ara verir.</string>
+    <string name="high_brightness_tile">Yüksek parlaklık</string>
 
     <!-- Thermal Profiles -->
     <string name="thermal_title">Isı profilleri</string>

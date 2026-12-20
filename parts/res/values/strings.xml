@@ -7,7 +7,7 @@
 
     <!-- Display features -->
     <string name="display_settings_title">Display features</string>
-    <string name="display_settings_summary">Video sharpness, DC dimming</string>
+    <string name="display_settings_summary">Video sharpness, DC dimming, high brightness</string>
 
     <!-- Video sharpness -->
     <string name="video_sharpness_title">Video sharpness</string>
@@ -23,6 +23,11 @@
     <!-- DC dimming -->
     <string name="dc_dimming_title">DC dimming</string>
     <string name="dc_dimming_summary">Reduce flicker at low brightness</string>
+
+    <!-- High brightness -->
+    <string name="high_brightness_title">Force high brightness</string>
+    <string name="high_brightness_summary">Go past the normal limit to be readable in the sun. Uses more battery and pauses when the phone gets hot.</string>
+    <string name="high_brightness_tile">High brightness</string>
 
     <!-- Thermal Profiles -->
     <string name="thermal_title">Thermal Profiles</string>

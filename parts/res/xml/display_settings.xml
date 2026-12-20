@@ -16,4 +16,10 @@
         android:summary="@string/dc_dimming_summary"
         android:title="@string/dc_dimming_title" />
 
+    <SwitchPreferenceCompat
+        android:key="high_brightness"
+        android:persistent="false"
+        android:summary="@string/high_brightness_summary"
+        android:title="@string/high_brightness_title" />
+
 </PreferenceScreen>
