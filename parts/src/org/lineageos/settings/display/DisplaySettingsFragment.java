@@ -12,12 +12,8 @@ import android.os.SystemProperties;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.Preference.OnPreferenceChangeListener;
-import androidx.preference.SwitchPreferenceCompat;
 
 import com.android.settingslib.widget.SettingsBasePreferenceFragment;
-
-import lineageos.hardware.LiveDisplayConfig;
-import lineageos.hardware.LiveDisplayManager;
 
 import org.lineageos.settings.R;
 
@@ -27,8 +23,6 @@ public class DisplaySettingsFragment extends SettingsBasePreferenceFragment
         implements OnPreferenceChangeListener {
 
     private static final String KEY_VIDEO_SHARPNESS = "video_sharpness";
-    private static final String KEY_DC_DIMMING = "dc_dimming";
-    private static final String KEY_HIGH_BRIGHTNESS = "high_brightness";
 
     // TDSHP row of the cust_color.xml copy bound at boot, see init.project.rc
     private static final String PROP_VIDEO_SHARPNESS = "persist.sys.xiaomiparts.video_sharpness";
@@ -38,9 +32,6 @@ public class DisplaySettingsFragment extends SettingsBasePreferenceFragment
             SHARPNESS_DEFAULT, SHARPNESS_OFF, "1", "2", "3", "4", "5"};
 
     private ListPreference mVideoSharpness;
-    private SwitchPreferenceCompat mDcDimming;
-    private SwitchPreferenceCompat mHighBrightness;
-    private LiveDisplayManager mLiveDisplay;
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
@@ -60,35 +51,6 @@ public class DisplaySettingsFragment extends SettingsBasePreferenceFragment
         mVideoSharpness.setValue(value);
         updateSharpnessSummary(value);
         mVideoSharpness.setOnPreferenceChangeListener(this);
-
-        mLiveDisplay = LiveDisplayManager.getInstance(getContext());
-        mDcDimming = findPreference(KEY_DC_DIMMING);
-        LiveDisplayConfig config = mLiveDisplay.getConfig();
-        if (config != null && config.hasFeature(LiveDisplayManager.FEATURE_ANTI_FLICKER)) {
-            mDcDimming.setOnPreferenceChangeListener(this);
-        } else {
-            getPreferenceScreen().removePreference(mDcDimming);
-            mDcDimming = null;
-        }
-
-        mHighBrightness = findPreference(KEY_HIGH_BRIGHTNESS);
-        if (HighBrightnessUtils.isSupported(getContext())) {
-            mHighBrightness.setOnPreferenceChangeListener(this);
-        } else {
-            getPreferenceScreen().removePreference(mHighBrightness);
-            mHighBrightness = null;
-        }
-    }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-        if (mDcDimming != null) {
-            mDcDimming.setChecked(mLiveDisplay.isAntiFlickerEnabled());
-        }
-        if (mHighBrightness != null) {
-            mHighBrightness.setChecked(HighBrightnessUtils.isEnabled(getContext()));
-        }
     }
 
     @Override
@@ -102,10 +64,6 @@ public class DisplaySettingsFragment extends SettingsBasePreferenceFragment
             updateSharpnessSummary(value);
             showRestartDialog();
             return true;
-        } else if (preference == mDcDimming) {
-            return mLiveDisplay.setAntiFlickerEnabled((Boolean) newValue);
-        } else if (preference == mHighBrightness) {
-            return HighBrightnessUtils.setEnabled(getContext(), (Boolean) newValue);
         }
         return false;
     }
