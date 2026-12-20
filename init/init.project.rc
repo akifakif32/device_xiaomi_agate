@@ -37,6 +37,11 @@ on post-fs-data
     chmod 0660 /dev/spm
     chown system system /dev/spm
 
+#Video picture quality
+    # cust_color.xml has the AI scene selector's default video row, so leave
+    # the selector off
+    setprop persist.vendor.sys.pq.mdp.vp.aispq.en 0
+
 #copy JIIGAN bokeh model
 on property:sys.boot_completed=1
     mkdir /data/vendor/camera/jiiganmodel 0777 cameraserver audio
