@@ -24,6 +24,10 @@ PRODUCT_PACKAGES += \
     FrameworksResOverlayAgate \
     SystemUIOverlayAgate
 
+# PQ
+PRODUCT_PACKAGES += \
+    cust_color_shp8.xml
+
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
 # Sensors

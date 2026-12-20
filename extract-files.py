@@ -31,7 +31,7 @@ lib_fixups: lib_fixups_user_type = {
 
 # The video row of pqparam_table has display scale colour indexes, which overflow
 # the video colour tables once the AI scene selector is off and turn video black.
-# Use the row the selector picks by default.
+# Use the row the selector picks by default and ship a copy per sharpness row.
 CUST_COLOR_VIDEO_ROW = (
     rb'(<pqparam_table>\r\n        <Index_0>[\s\S]*?</Index_0>\r\n        <Index_1>)'
     rb'[\s\S]*?(\r\n        </Index_1>)'
@@ -57,6 +57,11 @@ def cust_color_video_row(sharpness: int) -> bytes:
 blob_fixups: blob_fixups_user_type = {
     'vendor/etc/cust_color.xml': blob_fixup()
         .binary_regex_replace(CUST_COLOR_VIDEO_ROW, cust_color_video_row(8)),
+    **{
+        f'vendor/etc/cust_color_shp{row}.xml': blob_fixup()
+            .binary_regex_replace(CUST_COLOR_VIDEO_ROW, cust_color_video_row(row))
+        for row in (1, 2, 3, 4, 5, 16)
+    },
     'vendor/lib/hw/audio.primary.mt6893.so': blob_fixup()
         .replace_needed('libalsautils.so', 'libalsautils-v30.so')
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so')

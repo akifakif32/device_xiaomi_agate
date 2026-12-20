@@ -14,3 +14,11 @@ install_symlink {
     installed_location: "etc/camera/reiddetv2_ocl_kernel.bin",
     symlink_target: "/data/vendor/camera/reiddetv2_ocl_kernel.bin",
 }
+
+// Default sharpness row of cust_color.xml, see init.project.rc
+install_symlink {
+    name: "cust_color_shp8.xml",
+    soc_specific: true,
+    installed_location: "etc/cust_color_shp8.xml",
+    symlink_target: "cust_color.xml",
+}

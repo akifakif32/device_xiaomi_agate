@@ -668,6 +668,12 @@ vendor/etc/camera/xiaomi/uwsuperlowlightshot.json
 
 # Display configs
 vendor/etc/cust_color.xml
+vendor/etc/cust_color.xml:vendor/etc/cust_color_shp1.xml
+vendor/etc/cust_color.xml:vendor/etc/cust_color_shp2.xml
+vendor/etc/cust_color.xml:vendor/etc/cust_color_shp3.xml
+vendor/etc/cust_color.xml:vendor/etc/cust_color_shp4.xml
+vendor/etc/cust_color.xml:vendor/etc/cust_color_shp5.xml
+vendor/etc/cust_color.xml:vendor/etc/cust_color_shp16.xml
 vendor/etc/cust_silky_brightness.xml
 vendor/etc/mdss_dsi_k11t_42_02_0a_dsc_cmd_mi.xml
 

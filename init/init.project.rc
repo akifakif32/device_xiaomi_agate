@@ -39,8 +39,9 @@ on post-fs-data
 
 #Video picture quality
     # cust_color.xml has the AI scene selector's default video row, so leave
-    # the selector off
+    # the selector off, and bind the copy with the chosen sharpness row
     setprop persist.vendor.sys.pq.mdp.vp.aispq.en 0
+    mount none /vendor/etc/cust_color_shp${persist.sys.xiaomiparts.video_sharpness:-8}.xml /vendor/etc/cust_color.xml bind
 
 #copy JIIGAN bokeh model
 on property:sys.boot_completed=1
