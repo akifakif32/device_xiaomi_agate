@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Threshold of ambient light for automatic outdoor mode, the minimumLux of HBM in
+         the stock display_id_0.xml -->
+    <integer name="config_outdoorAmbientLux">6001</integer>
+
+    <!-- Default LiveDisplay mode: automatic (2), outdoor mode in the sun -->
+    <integer name="config_defaultLiveDisplayMode">2</integer>
+</resources>

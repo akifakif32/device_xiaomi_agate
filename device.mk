@@ -22,6 +22,7 @@ PRODUCT_PACKAGES += \
 # Overlay
 PRODUCT_PACKAGES += \
     FrameworksResOverlayAgate \
+    LineageSDKOverlayAgate \
     SystemUIOverlayAgate
 
 # Parts
