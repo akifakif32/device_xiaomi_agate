@@ -4,6 +4,9 @@
 //
 
 soong_namespace {
+    imports: [
+        "hardware/mediatek",
+    ],
 }
 
 // libfocus (object tracking in video) writes the OpenCL kernels it builds back

@@ -37,6 +37,12 @@
     <string name="thermal_gaming">Gaming</string>
     <string name="thermal_streaming">Streaming</string>
 
+    <!-- 5G SA -->
+    <string name="nr_sa_title">5G SA</string>
+    <string name="nr_sa_switch_title">Use 5G SA</string>
+    <string name="nr_sa_summary">Needed for VoNR calls</string>
+    <string name="nr_sa_description">With SA (standalone) the phone connects to 5G without LTE. It works on the networks the modem allows it on.\n\nWhere 5G is weak, internet can be faster on LTE with 5G (NSA). Turn SA off to use that.</string>
+
     <!-- Clear Speaker -->
     <string name="clear_speaker_title">Clear speaker</string>
     <string name="clear_speaker_summary">Play a 30-second audio to clear the speaker</string>

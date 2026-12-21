@@ -37,6 +37,12 @@
     <string name="thermal_gaming">Oyun</string>
     <string name="thermal_streaming">Video izleme</string>
 
+    <!-- 5G SA -->
+    <string name="nr_sa_title">5G SA</string>
+    <string name="nr_sa_switch_title">5G SA kullan</string>
+    <string name="nr_sa_summary">VoNR aramaları için gerekli</string>
+    <string name="nr_sa_description">SA (standalone) açıkken telefon 5G\'ye LTE olmadan bağlanır. Modemin izin verdiği şebekelerde çalışır.\n\n5G\'nin zayıf çektiği yerde internet, LTE + 5G (NSA) ile daha hızlı olabilir. Onu kullanmak için SA\'yı kapat.</string>
+
     <!-- Clear Speaker -->
     <string name="clear_speaker_title">Hoparlörü temizle</string>
     <string name="clear_speaker_summary">Hoparlörü temizlemek için 30 saniye ses çalar</string>
